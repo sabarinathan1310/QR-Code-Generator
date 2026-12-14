@@ -3,7 +3,7 @@ import './App.css'
 export const QrCode = () =>{
     const [img,setImg] = useState("");
     const [loading,setLoading] = useState(false);
-    const [qrData,setQrData] = useState("")
+    const [qrData,setQrData] = useState("https://github.com/sabarinathan1310")
     const [qrSize,setQrSize] = useState(150)
     async function generateQr(){
         setLoading(true);
@@ -41,7 +41,7 @@ export const QrCode = () =>{
         <label htmlFor="dataInput" className="input-label">
             Data for QR Code:
         </label>
-        <input type="text" id="dataInput" placeholder="Enter Data For QR Code" required onChange={(e)=>setQrData(e.target.value)}/>
+        <input type="text" id="dataInput" placeholder="Enter Data For QR Code" value={qrData} onChange={(e)=>setQrData(e.target.value)}/>
          <label htmlFor="sizeInput" className="input-label">
             image size(e.g., 150):
         </label>
