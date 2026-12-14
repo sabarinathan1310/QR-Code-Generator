@@ -6,9 +6,8 @@ The project demonstrates practical frontend concepts such as React state managem
 
 ## Live Demo
 
-[View the live project on Netlify](https://your-project-name.netlify.app)
+[View the live project on Netlify](https://qrcodegeneratorz.netlify.app/)
 
-> Replace the example URL above with the final Netlify subdomain or custom domain after deployment.
 
 ## Screenshots
 
