@@ -11,6 +11,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    /* flex-wrap: wrap; */
 }
 .app-container h1{
     font-weight: 600;
@@ -45,6 +46,7 @@ button{
     border-radius: 5px;
     cursor:pointer;
     transition: background-color 0.3s;
+    margin-top: 10px;
 }
 .generate-btn{
     background-color: #3598db;
@@ -70,3 +72,9 @@ button{
     text-decoration: none;
     color: #3598db;
 }
+.btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: ;
+ } 

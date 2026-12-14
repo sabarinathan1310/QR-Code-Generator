@@ -5,14 +5,18 @@ export const QrCode = () =>{
     const [loading,setLoading] = useState(false);
     const [qrData,setQrData] = useState("https://github.com/sabarinathan1310")
     const [qrSize,setQrSize] = useState(150)
+    const[error,setError]=useState("")
     async function generateQr(){
         setLoading(true);
         try{
+            setError("");
             const url=`https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(qrData)}`;
-            await fetch(url);
-            setImg(url);
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("API ERROR");
+            const blob = await res.blob();
+            setImg(URL.createObjectURL(blob))
         } catch(e){
-            console.log("error generating qrcode",e);
+            setError("error generating qrcode",e);
         }
         finally{
             setLoading(false);
@@ -36,6 +40,7 @@ export const QrCode = () =>{
     return <div className="app-container">
         <h1>QR Code Generator</h1>
         {loading && <p>Please wait...</p>}
+        {error && <p style={{color:"red"}}>{error}</p>}
         {img && <img className="qr-code-image" src={img} alt="qrcode" />}
         <div>
         <label htmlFor="dataInput" className="input-label">
@@ -46,9 +51,12 @@ export const QrCode = () =>{
             image size(e.g., 150):
         </label>
         <input type="text" id="sizeInput" placeholder="Enter Data For QR Code" value={qrSize} onChange={(e)=>setQrSize(e.target.value)}/>
-        <button className='generate-btn' disabled={loading} onClick={generateQr}>Generate QR Code</button>
-        <button className='download-btn' onClick={downloadQr}>Download QR Code</button>
+        <div className="btn">
+            <button className='generate-btn' disabled={loading} onClick={generateQr}>Generate QR Code</button>
+            <button className='download-btn' onClick={downloadQr}>Download QR Code</button>
+        </div>
+        
     </div>
-    <p className='footer'>Designed by <a href="">Havoc Sabari</a></p>
+    <p className='footer'>Designed by <a href="https://github.com/sabarinathan1310">Havoc Sabari</a></p>
     </div>
 }
